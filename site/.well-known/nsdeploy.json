@@ -1,0 +1,17 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lingo_bridge",
+      "front_man": "lingo_bridge",
+      "aliases": [
+        "lingo_bridge"
+      ],
+      "url": "lingo_bridge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

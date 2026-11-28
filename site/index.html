@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Lingo Bridge: multilingual localization, cultural register notes, phrase-card deck, and a callable peer agent on the Open Agentic Web.">
+    <title>Lingo Bridge · Open Agentic Web</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='sans-serif' font-size='30' font-weight='700' fill='white'%3ELB%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Lingo <span>Bridge</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#languages">Languages</a>
+        <a href="#deck">Phrase Deck</a>
+        <a href="#peers">For Builders</a>
+        <a href="#assistant">Ask Lingo Bridge</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Open Agentic Web · Multilingual Peer</p>
+        <h1 id="welcome">Localization &amp; nuance,<br>callable by any agent.</h1>
+        <p>Translate across Chinese, English, and six more languages with cultural register notes, save phrase cards locally, or let other agent websites call Lingo Bridge as a peer.</p>
+        <p id="privacy-note" class="notice">Default chat uses this site's hosted model proxy (no API key needed, rate-limited); you can switch to your own provider key in settings anytime. Your messages and this page's data go to the selected LLM provider, while phrase cards stay in your browser.</p>
+      </section>
+
+      <div class="workspace-grid">
+        <section id="languages" class="card-panel" aria-labelledby="languages-heading">
+          <h2 id="languages-heading">Supported Languages &amp; Styles</h2>
+          <p id="supported-languages-note">Lingo Bridge specializes in Chinese ⇄ English localization and also supports Japanese, Korean, Spanish, French, German, and Portuguese across casual, business, idiomatic, and technical registers.</p>
+          <ul id="language-list" class="language-list"></ul>
+
+          <h3>Add a Phrase Card Manually</h3>
+          <form id="card-form" novalidate>
+            <label for="card-phrase">Original phrase</label>
+            <input id="card-phrase" name="phrase" maxlength="300" required placeholder="e.g. break a leg">
+
+            <label for="card-translation">Translation / localized meaning</label>
+            <input id="card-translation" name="translation" maxlength="600" required placeholder="e.g. 祝你演出顺利 / 加油">
+
+            <label for="card-language">Target language</label>
+            <select id="card-language" name="language"></select>
+
+            <label for="card-register">Register &amp; nuance note</label>
+            <input id="card-register" name="register_note" maxlength="300" required placeholder="e.g. Encouraging theater idiom, never literal">
+
+            <label for="card-example">Example sentence (optional)</label>
+            <input id="card-example" name="example" maxlength="400" placeholder="e.g. Break a leg at tonight's demo!">
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <button id="save-card-btn" type="submit">Save phrase card</button>
+          </form>
+        </section>
+
+        <section id="deck" class="card-panel" aria-labelledby="deck-heading">
+          <div class="deck-header">
+            <h2 id="deck-heading">Your Phrase Deck (<span id="deck-count">0</span>)</h2>
+            <button id="clear-deck-btn" type="button" class="secondary-btn" disabled>Clear deck</button>
+          </div>
+          <p id="empty-deck">Your phrase deck is empty. Save a phrase card here or ask the assistant to translate and save one for you.</p>
+          <ul id="deck-list" class="deck-list"></ul>
+          <p id="deck-status" class="status-line" role="status"></p>
+        </section>
+      </div>
+
+      <section id="peers" class="card-panel peers-section" aria-labelledby="peers-heading">
+        <h2 id="peers-heading">For Agent Builders: Call Lingo Bridge</h2>
+        <p id="peer-endpoint-note">Any Open Agentic Web site can call Lingo Bridge's published network to localize answers or check supported languages via our CORS-enabled action bridge.</p>
+        <pre class="code-block"><code id="peer-snippet">Network URL: https://lingo-bridge-271272218381.us-central1.run.app/lingo_bridge
+Bridge read action: get_supported_languages (allowed for "*")</code></pre>
+        <p id="partner-note">Looking for active hackathons or contests in your language? Ask our assistant and it can consult our linked partner <a id="partner-link" href="https://deadline-desk-agent.pages.dev/" target="_blank" rel="noopener noreferrer">Deadline Desk</a> (after your consent) and localize the results.</p>
+      </section>
+
+      <section id="assistant" class="assistant card-panel" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Lingo Bridge</h2>
+        <p>Ask to translate or localize text with tone and cultural notes, save phrase cards to your deck, or ask about open hackathons via Deadline Desk in your language.</p>
+        <p class="assistant-note">Your messages and this page's data go to the site's default model proxy or the LLM provider you choose in settings below. Clearing your phrase deck asks for your confirmation first.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>Lingo Bridge · Open Agentic Web MVP Profile 0.3 · Built for the Open Agentic Web Challenge</footer>
+  </body>
+</html>

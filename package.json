@@ -1,0 +1,19 @@
+{
+  "name": "lingo-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lingo Bridge: multilingual localization peer for the Open Agentic Web, hosted on Cloud Run with a rate-limited Gemini proxy.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test \"site/tests/*.test.mjs\"",
+    "build:network": "node tools/agentify-website/scripts/build_network.mjs site/lingo_bridge.hocon --manifest site/agent-manifest.json",
+    "check:network": "node tools/agentify-website/scripts/build_network.mjs site/lingo_bridge.hocon --manifest site/agent-manifest.json --check"
+  },
+  "dependencies": {
+    "google-auth-library": "^9.15.1"
+  }
+}

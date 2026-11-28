@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "lingo_bridge"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
