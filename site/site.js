@@ -1,5 +1,6 @@
 // Mounts the Lingo Bridge assistant inside the page.
 import { App } from "./script.js";
+import { isPublisherFundedRouter } from "./runtime/engine.js";
 
 export class AssistantMount {
   static GREETING = "I can translate and localize text with cultural register notes (Chinese ⇄ English and 6 more languages), save phrase cards to your deck, and ask Deadline Desk about open contests or hackathons in your language.";
@@ -28,12 +29,17 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       // Treat publisher-funded default router as ready without requiring a visitor BYOK key.
-      const needsKey = !booted.engine.mockLLM
-        && !booted.engine.publisherFunded
+      const isFunded = Boolean(
+        booted.engine.userRouter?.publisherFunded
+        || isPublisherFundedRouter(booted.engine.top?.manifest, booted.engine.userRouter?.baseUrl),
+      );
+      const isMock = Boolean(booted.engine.mockLLM || booted.engine.userRouter?.mock);
+      const needsKey = !isMock
+        && !isFunded
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        : "Assistant connected to this page (no key needed).";
       if (!needsKey) {
         AssistantMount.greet();
       }

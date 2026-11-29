@@ -3,5 +3,6 @@
 node_modules/
 tools/
 site/tests/
+demo/
 *.log
 .env
