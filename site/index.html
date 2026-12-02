@@ -26,7 +26,7 @@
         <p class="eyebrow">Open Agentic Web · Multilingual Peer</p>
         <h1 id="welcome">Localization &amp; nuance,<br>callable by any agent.</h1>
         <p>Translate across Chinese, English, and six more languages with cultural register notes, save phrase cards locally, or let other agent websites call Lingo Bridge as a peer.</p>
-        <p id="privacy-note" class="notice">Default chat uses this site's hosted model proxy (no API key needed, rate-limited); you can switch to your own provider key in settings anytime. Your messages and this page's data go to the selected LLM provider, while phrase cards stay in your browser.</p>
+        <p id="privacy-note" class="notice">The manual form saves cards in your browser. Chat sends your messages and tool results to the selected model provider. When the assistant reads your deck, this includes every saved card.</p>
       </section>
 
       <div class="workspace-grid">
@@ -79,7 +79,7 @@ Bridge read action: get_supported_languages (allowed for "*")</code></pre>
       <section id="assistant" class="assistant card-panel" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask Lingo Bridge</h2>
         <p>Ask to translate or localize text with tone and cultural notes, save phrase cards to your deck, or ask about open hackathons via Deadline Desk in your language.</p>
-        <p class="assistant-note">Your messages and this page's data go to the site's default model proxy or the LLM provider you choose in settings below. Clearing your phrase deck asks for your confirmation first.</p>
+        <p class="assistant-note">Chat uses this site's rate-limited model proxy by default, with no API key required. You can choose your own provider in settings below. If you ask the assistant to clear your deck, it reads the cards before asking you to confirm deletion.</p>
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>

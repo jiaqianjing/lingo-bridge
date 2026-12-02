@@ -46,7 +46,7 @@ Lingo Bridge links to **Deadline Desk** as a cross-origin peer network:
 
 ## Privacy Note
 
-Messages sent in the assistant chat and the page data read by `website_*` tools are sent to the active LLM provider (either this site's rate-limited proxy or the BYOK provider you configure in **⚙ AI model settings**). Your saved phrase cards stay in your browser's `localStorage` and are never uploaded to a server.
+The manual card form saves phrase cards in your browser's `localStorage`. Chat sends your messages and tool results to the selected model provider. When the assistant saves a card, the result includes that card. When it reads your deck, including before clearing it, the result includes every saved card. By default, chat uses this site's rate-limited model proxy. You can choose your own provider in **⚙ AI model settings**.
 
 ## Local Development & Verification
 
